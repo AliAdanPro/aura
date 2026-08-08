@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+/**
+ * Aura's visual language: near-black ground, warm brass accent, editorial type.
+ * The palette is deliberately restrained — the clothes are the colour, the
+ * interface is the gallery wall.
+ */
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-ink-950: #05070d;
+  --color-ink-900: #090c15;
+  --color-ink-850: #0d111c;
+  --color-ink-800: #131826;
+  --color-ink-700: #1c2334;
+  --color-ink-600: #2a3346;
+
+  --color-brass-400: #e8c27a;
+  --color-brass-500: #d4a852;
+  --color-brass-600: #b8893a;
+
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 168, 82, 0.07), transparent),
+      var(--color-ink-950);
+    min-height: 100dvh;
+  }
+
+  /* A quieter scrollbar, so long wardrobe grids feel calmer. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-ink-600);
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 2px;
+  }
+
+  input[type='range'] {
+    accent-color: var(--color-brass-500);
+  }
+}
+
+@layer components {
+  .card {
+    background: color-mix(in oklab, var(--color-ink-850) 92%, transparent);
+    border: 1px solid var(--color-ink-700);
+    border-radius: var(--radius-card);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1px solid var(--color-ink-600);
+    background: var(--color-ink-900);
+    padding: 0.6rem 0.8rem;
+    font-size: 0.9rem;
+    color: #e6e9f0;
+    transition: border-color 120ms ease, box-shadow 120ms ease;
+  }
+  .field::placeholder { color: #55607a; }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brass-500);
+    box-shadow: 0 0 0 3px rgba(212, 168, 82, 0.14);
+  }
+  .field:disabled { opacity: 0.55; }
+
+  .label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #7d879e;
+    margin-bottom: 0.35rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 130ms ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-primary {
+    background: linear-gradient(180deg, var(--color-brass-400), var(--color-brass-500));
+    color: #1a1206;
+  }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+  .btn-ghost {
+    background: var(--color-ink-800);
+    color: #cbd2e0;
+    border: 1px solid var(--color-ink-600);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-ink-700);
+    color: #fff;
+  }
+
+  .btn-danger {
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    border: 1px solid rgba(220, 38, 38, 0.35);
+  }
+  .btn-danger:hover:not(:disabled) { background: rgba(220, 38, 38, 0.2); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-ink-600);
+    background: var(--color-ink-800);
+    padding: 0.2rem 0.6rem;
+    font-size: 0.72rem;
+    color: #9aa4bb;
+  }
+
+  .chip-active {
+    border-color: var(--color-brass-600);
+    background: rgba(212, 168, 82, 0.14);
+    color: var(--color-brass-400);
+  }
+
+  /* Rendered assistant answers. */
+  .prose-aura { font-size: 0.925rem; line-height: 1.7; color: #c6cddb; }
+  .prose-aura strong { color: #f1f4f9; font-weight: 650; }
+  .prose-aura em { color: #97a1b6; }
+  .prose-aura h3 { color: #f1f4f9; font-weight: 700; margin: 1.1em 0 0.4em; }
+  .prose-aura ul { margin: 0.5em 0; padding-left: 1.1em; list-style: disc; }
+  .prose-aura li { margin: 0.28em 0; }
+  .prose-aura p { margin: 0.65em 0; }
+  .prose-aura p:first-child { margin-top: 0; }
+  .prose-aura hr { border-color: var(--color-ink-700); margin: 1.2em 0; }
+}
+
+@keyframes aura-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.animate-rise {
+  animation: aura-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "aura",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "A personal AI stylist that never forgets anything you tell it.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite",
+    "dev:api": "node --watch server/index.ts",
+    "build": "vite build",
+    "start": "node server/index.ts",
+    "backup": "node scripts/backup.mjs",
+    "test": "node --test server/test/*.test.ts",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "demo": "node scripts/demo-account.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "lucide-react": "^1.30.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "oxlint": "^1.75.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~6.0.2",
+    "vite": "^5.4.11"
+  }
+}
